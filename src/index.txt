@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="lab1">
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+    <title>Лабораторная работа №2</title>
+</head>
+<body>
+    <header>
+        <p class="student-fio">Пегушина Виктория Александровна</p>
+        <p class="student-group">Группа: P3206</p>
+        <p class="student-variant">Вариант: 555</p>
+    </header>
+    <main>
+        <h1>Проверка попадания точки в область</h1>
+        <section id="graph-block">
+            <h2>График</h2>
+            <canvas id="graph" width="400" height="400"
+                    role="img" aria-label="График области">
+            </canvas>
+        </section>
+        <section id="input-block">
+            <h2>Координаты точки</h2>
+            <form id="coord-inp" method="post">
+                <fieldset>
+                    <legend> Координата X: </legend>
+                    <label for="x--5">-5:</label>
+                    <input type="checkbox" id="x--5" name="x" value="-5">
+                    <label for="x--4">-4:</label>
+                    <input type="checkbox" id="x--4" name="x" value="-4">
+                    <label for="x--3">-3:</label>
+                    <input type="checkbox" id="x--3" name="x" value="-3">
+                    <label for="x--2">-2:</label>
+                    <input type="checkbox" id="x--2" name="x" value="-2">
+                    <label for="x--1">-1:</label>
+                    <input type="checkbox" id="x--1" name="x" value="-1">
+                    <label for="x-0">0:</label>
+                    <input type="checkbox" id="x-0" name="x" value="0" required>
+                    <label for="x-1">1:</label>
+                    <input type="checkbox" id="x-1" name="x" value="1">
+                    <label for="x-2">2:</label>
+                    <input type="checkbox" id="x-2" name="x" value="2">
+                    <label for="x-3">3:</label>
+                    <input type="checkbox" id="x-3" name="x" value="3">
+                </fieldset>
+
+                <fieldset>
+                    <legend>Координата Y:</legend>
+                    <label for="y">Введите значение от -5 до 5:</label>
+                    <!--<button type="submit"><input type="text" id="y" name="y"></button>-->
+                    <input type="text" id="y" name="y"
+                            inputmode="decimal" autocomplete="off"
+                            pattern="-?\d+([.,]\d+)?" maxlength="20"
+                            placeholder="-5 ... 5" title="Число от -5 до 5, например -2 или 3.5" required>
+                </fieldset>
+                <fieldset>
+                    <legend> Координата R: </legend>
+                    <!-- <label for="r-1">1:</label> -->
+                    <input type="button" id="r-1" name="r" value="1">
+                    <!-- <label for="r-1-5">1.5:</label>  -->
+                    <input type="button" id="r-1-5" name="r" value="1.5">
+                    <!-- <label for="r-2">2:</label>  -->
+                    <input type="button" id="r-2" name="r" value="2">
+                    <!-- <label for="r-2-5">2.5:</label>  -->
+                    <input type="button" id="r-2-5" name="r" value="2.5">
+                    <!-- <label for="r-3">3:</label>  -->
+                    <input type="button" id="r-3" name="r" value="3">
+                </fieldset>
+                <div class="buttons">
+                    <button type="submit">Проверить точку</button>
+                    <button type="reset">Сбросить</button>
+                </div>
+            </form>
+        </section>
+        <section id="result-block">
+            <h2 id="result-title">Результаты проверок</h2>
+            <table id="result-table">
+                <caption>История проверок точек</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">X</th>
+                        <th scope="col">Y</th>
+                        <th scope="col">R</th>
+                        <th scope="col">Результат</th>
+                        <th scope="col">Дата и время</th>
+                    </tr>
+                </thead>
+                <tbody id="result-body"></tbody>
+            </table>
+            <button type="button" id="clear-btn">Очистить таблицу</button>
+        </section>
+    </main>
+</body>
+</html>

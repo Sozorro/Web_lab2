@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тест FastCGI</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        #response {
+            margin-top: 20px;
+            padding: 10px;
+            background: #f0f0f0;
+            border: 1px solid #ccc;
+            min-height: 50px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Тест FastCGI сервера</h1>
+    
+    <button id="sendBtn">Отправить запрос</button>
+    
+    <div id="response">Здесь появится ответ сервера...</div>
+
+    <script>
+        document.getElementById('sendBtn').addEventListener('click', function() {
+            const responseDiv = document.getElementById('response');
+            responseDiv.textContent = 'Отправка запроса...';
+            
+            fetch('/api/test')
+                .then(response => response.json())
+                .then(data => {
+                    responseDiv.textContent = 'Ответ: ' + JSON.stringify(data, null, 2);
+                })
+                .catch(error => {
+                    responseDiv.textContent = 'Ошибка: ' + error.message;
+                });
+        });
+    </script>
+</body>
+</html>

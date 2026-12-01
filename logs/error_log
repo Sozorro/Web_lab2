@@ -1,0 +1,22 @@
+[Tue Dec 01 09:11:25.242848 2026] [core:crit] [pid 46781:tid 8380936320] AH00136: Server MUST relinquish startup privileges before accepting connections.  Please ensure mod_unixd or other system security module is loaded.
+AH00016: Configuration Failed
+[Tue Dec 01 09:11:35.873557 2026] [core:crit] [pid 46897:tid 8380936320] AH00136: Server MUST relinquish startup privileges before accepting connections.  Please ensure mod_unixd or other system security module is loaded.
+AH00016: Configuration Failed
+[Tue Dec 01 09:17:41.447759 2026] [core:crit] [pid 47510:tid 8380936320] AH00136: Server MUST relinquish startup privileges before accepting connections.  Please ensure mod_unixd or other system security module is loaded.
+AH00016: Configuration Failed
+[Tue Dec 01 09:17:51.520033 2026] [core:crit] [pid 47655:tid 8380936320] AH00136: Server MUST relinquish startup privileges before accepting connections.  Please ensure mod_unixd or other system security module is loaded.
+AH00016: Configuration Failed
+[Tue Dec 01 09:19:00.052000 2026] [core:crit] [pid 47881:tid 8380936320] AH00136: Server MUST relinquish startup privileges before accepting connections.  Please ensure mod_unixd or other system security module is loaded.
+AH00016: Configuration Failed
+[Tue Dec 01 09:19:03.834469 2026] [core:crit] [pid 48002:tid 8380936320] AH00136: Server MUST relinquish startup privileges before accepting connections.  Please ensure mod_unixd or other system security module is loaded.
+AH00016: Configuration Failed
+[Tue Dec 01 09:31:24.176542 2026] [core:crit] [pid 48637:tid 8380936320] AH00136: Server MUST relinquish startup privileges before accepting connections.  Please ensure mod_unixd or other system security module is loaded.
+AH00016: Configuration Failed
+[Tue Dec 01 09:31:38.422780 2026] [core:crit] [pid 48765:tid 8380936320] AH00136: Server MUST relinquish startup privileges before accepting connections.  Please ensure mod_unixd or other system security module is loaded.
+AH00016: Configuration Failed
+[Tue Dec 01 09:33:52.646711 2026] [mpm_event:notice] [pid 49128:tid 8380936320] AH00489: Apache/2.4.71 (Unix) configured -- resuming normal operations
+[Tue Dec 01 09:33:52.647134 2026] [core:notice] [pid 49128:tid 8380936320] AH00094: Command line: 'httpd -f /Users/kessi.kissa/Desktop/web/Web_lab2/httpd.conf'
+[Tue Dec 01 09:38:30.185037 2026] [proxy:error] [pid 49271:tid 6171144192] (61)Connection refused: AH00957: http: attempt to connect to 127.0.0.1:9000 (127.0.0.1:9000) failed
+[Tue Dec 01 09:38:30.185709 2026] [proxy_http:error] [pid 49271:tid 6171144192] [client ::1:53243] AH01114: HTTP: failed to make connection to backend: 127.0.0.1, referer: http://localhost:8080/
+[Tue Dec 01 09:38:31.484915 2026] [proxy:error] [pid 49271:tid 6170570752] (61)Connection refused: AH00957: http: attempt to connect to 127.0.0.1:9000 (127.0.0.1:9000) failed
+[Tue Dec 01 09:38:31.485728 2026] [proxy_http:error] [pid 49271:tid 6170570752] [client ::1:53260] AH01114: HTTP: failed to make connection to backend: 127.0.0.1, referer: http://localhost:8080/
