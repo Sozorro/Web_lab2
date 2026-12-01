@@ -55,3 +55,11 @@
 6. LESS, Sass, SCSS. Ключевые особенности, сравнительные характеристики. Совместимость с браузерами, трансляция в "обычный" CSS.
 7. Клиентские сценарии. Особенности, сферы применения. Язык JavaScript.
 8. Версии ECMAScript, новые возможности ES6 и ES7.
+
+
+
+javac java/FastCGIServer.java -d java_class
+java -cp java_class FastCGIServer
+
+httpd -t -f /Users/kessi.kissa/Desktop/web/Web_lab2/httpd.conf
+httpd -f /Users/kessi.kissa/Desktop/web/Web_lab2/httpd.conf -k start

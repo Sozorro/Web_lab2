@@ -145,16 +145,43 @@ function redraw(){
 
 redraw();
 
-const boxR = form.querySelectorAll('input[name="r"]');
+const boxX = form.querySelectorAll('input[name="x"]');
 
-function checkR(){
-    const validR = [...boxR].some(box => box.checked);
-    boxR[0].setCustomValidity(validR ? "" : "Выберите хотя бы одно значение R");
+function checkX(){
+    const validX = [...boxX].some(box => box.checked);
+    boxX[0].setCustomValidity(validX ? "" : "Выберите хотя бы одно значение X");
 }
 
-boxR.forEach(box => box.addEventListener("change", checkR));
-form.addEventListener("reset", () => setTimeout(checkR));
-checkR();
+boxX.forEach(box => box.addEventListener("change", checkX));
+form.addEventListener("reset", () => setTimeout(checkX));
+checkX();
+
+
+form.elements.y.addEventListener('input', () => 
+    {form.elements.y.setCustomValidity('')});
+
+let selectedR = null;
+const warnR = document.createElement('input');
+warnR.type = 'text';
+warnR.tabIndex = -1;
+warnR.style.cssText = 'position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none;';
+form.querySelector('input[name="r"]').after(warnR);
+
+form.querySelectorAll('input[name="r"]')
+    .forEach(btn => btn.addEventListener("click", () => {
+        selectedR = btn.value;
+        warnR.value = selectedR;
+        warnR.setCustomValidity('');
+        form.querySelectorAll('input[name="r"]').forEach(b => b.classList.toggle('selected', b === btn))
+    }));
+
+form.addEventListener("reset", () => {
+    selectedR = null;
+    warnR.value = '';
+    warnR.setCustomValidity('');
+    form.querySelectorAll('input[name="r"]')
+        .forEach(b => b.classList.remove('selected'))
+});
 
 function parseY(text) {
     const str = text.trim().replace(',', '.');
@@ -229,32 +256,33 @@ document.getElementById('clear-btn').addEventListener('click', () => {
 
 renderTable();
 
-form.elements.y.addEventListener('input', () => {form.elements.y.setCustomValidity('')});
-form.querySelectorAll('input[name="x"]').forEach(r => r.addEventListener('change', () => form.querySelector('input[name="x"]').setCustomValidity('')));
 
+
+    
 form.addEventListener('submit', function(event) {
     event.preventDefault();
 
-    const inpCoordX = form.querySelector('input[name="x"]:checked');
-    if (inpCoordX === null) {
-        const firstX = form.querySelector('input[name="x"]');
-        firstX.setCustomValidity('Выберите значение X');
-        firstX.reportValidity();
-        return;
-    }
-    const coordX = Number(inpCoordX.value);
+
+    const boxStrX = [...form.querySelectorAll('input[name="x"]:checked')].map(box => box.value);
+    const boxNumX = boxStrX.map(box => Number(box));
     
     const strY = form.elements.y;
     const coordY = parseY(strY.value);
     if (coordY === null) {
-        strY.setCustomValidity('Y должно быть корректным числом от -3 до 5');
+        strY.setCustomValidity('Y должно быть корректным числом от -5 до 5');
         strY.reportValidity();
         return;
     }
 
-    const boxStrR = [...form.querySelectorAll('input[name="r"]:checked')].map(box => box.value);
-    const boxNumR = boxStrR.map(box => Number(box));
-    for (const coordR of boxNumR) {
+    if (selectedR === null) {
+        warnR.setCustomValidity('Выберите значение R');
+        warnR.focus();
+        warnR.reportValidity();
+        return;
+    }
+    const coordR = Number(selectedR);
+
+    for (const coordX of boxNumX) {
         results.unshift({ x: coordX, y: coordY, r: coordR, hit: isHit(coordX, coordY, coordR), time: Date.now() });
     }
 

@@ -158,3 +158,19 @@ th {
 tbody tr:nth-child(even) {
     background-color: var(--color-creamy);
 }
+
+
+input[type="button"].selected {
+    background-color: var(--color-red-brown);
+    color: white;
+}
+
+input[type="button"] {
+    border: none;
+    cursor: pointer;
+    border-radius: 6px;
+    font-size: 16px;
+    margin: 4px 0px 4px 0;
+    padding: 6px 10px;
+    background-color: var(--color-creamy2);
+}
