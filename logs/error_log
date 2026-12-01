@@ -30,3 +30,6 @@ AH00016: Configuration Failed
 [Tue Dec 01 12:53:39.888526 2026] [core:error] [pid 49128:tid 8380936320] AH00046: child process 58066 still did not exit, sending a SIGKILL
 [Tue Dec 01 12:53:40.907877 2026] [mpm_event:notice] [pid 49128:tid 8380936320] AH00489: Apache/2.4.71 (Unix) configured -- resuming normal operations
 [Tue Dec 01 12:53:40.908282 2026] [core:notice] [pid 49128:tid 8380936320] AH00094: Command line: 'httpd -f /Users/kessi.kissa/Desktop/web/Web_lab2/httpd.conf'
+[Tue Dec 01 13:40:35.754673 2026] [mpm_event:notice] [pid 49128:tid 8380936320] AH00494: SIGHUP received.  Attempting to restart
+[Tue Dec 01 13:40:35.793223 2026] [mpm_event:notice] [pid 49128:tid 8380936320] AH00489: Apache/2.4.71 (Unix) configured -- resuming normal operations
+[Tue Dec 01 13:40:35.793248 2026] [core:notice] [pid 49128:tid 8380936320] AH00094: Command line: 'httpd -f /Users/kessi.kissa/Desktop/web/Web_lab2/httpd.conf'

@@ -189,7 +189,7 @@ function parseY(text) {
         return null;
     }
     const num = Number(str);
-    if(!Number.isFinite(num) || -3 > num || num > 5) {
+    if(!Number.isFinite(num) || -5 > num || num > 5) {
         return null;
     }
     return num;
@@ -227,8 +227,11 @@ function sendToServer(x, y, r) {
                         reject(e);
                     }
                 } else {
-                    console.error('Ошибка сервера:', xhr.status);
-                    reject(new Error('HTTP ' + xhr.status));
+                    let msg = 'HTTP ' + xhr.status;
+                    try { 
+                        msg = JSON.parse(xhr.responseText).error || msg; 
+                    } catch {}
+                    reject(new Error(msg));
                 }
             }
         };
@@ -267,7 +270,8 @@ function renderTable() {
             res.y,
             res.r,
             res.hit ? 'Попала' : 'Мимо',
-            new Date(res.time).toLocaleString('ru-RU')
+            res.currentTime,
+            res.executionTime
         ];
         for (const value of cells) {
             const td = document.createElement('td');
@@ -320,13 +324,9 @@ form.addEventListener('submit', async function(event) {
     for (const coordX of boxNumX) {
         try {
             const response = await sendToServer(coordX, coordY, coordR);
-            
-            results.unshift({ 
-                x: response.x, 
-                y: response.y, 
-                r: response.r, 
-                hit: response.hit, 
-                time: Date.now() 
+            results.unshift({
+                x: response.x, y: response.y, r: response.r, hit: response.hit,
+                currentTime: response.currentTime, executionTime: response.executionTime
             });
         } catch (error) {
             console.error('Ошибка при отправке точки:', error);
