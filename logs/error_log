@@ -20,3 +20,13 @@ AH00016: Configuration Failed
 [Tue Dec 01 09:38:30.185709 2026] [proxy_http:error] [pid 49271:tid 6171144192] [client ::1:53243] AH01114: HTTP: failed to make connection to backend: 127.0.0.1, referer: http://localhost:8080/
 [Tue Dec 01 09:38:31.484915 2026] [proxy:error] [pid 49271:tid 6170570752] (61)Connection refused: AH00957: http: attempt to connect to 127.0.0.1:9000 (127.0.0.1:9000) failed
 [Tue Dec 01 09:38:31.485728 2026] [proxy_http:error] [pid 49271:tid 6170570752] [client ::1:53260] AH01114: HTTP: failed to make connection to backend: 127.0.0.1, referer: http://localhost:8080/
+[Tue Dec 01 12:53:14.516200 2026] [mpm_event:notice] [pid 49128:tid 8380936320] AH00494: SIGHUP received.  Attempting to restart
+[Tue Dec 01 12:53:14.551053 2026] [mpm_event:notice] [pid 49128:tid 8380936320] AH00489: Apache/2.4.71 (Unix) configured -- resuming normal operations
+[Tue Dec 01 12:53:14.551075 2026] [core:notice] [pid 49128:tid 8380936320] AH00094: Command line: 'httpd -f /Users/kessi.kissa/Desktop/web/Web_lab2/httpd.conf'
+[Tue Dec 01 12:53:30.530261 2026] [mpm_event:notice] [pid 49128:tid 8380936320] AH00494: SIGHUP received.  Attempting to restart
+[Tue Dec 01 12:53:33.880724 2026] [core:warn] [pid 49128:tid 8380936320] AH00045: child process 58066 still did not exit, sending a SIGTERM
+[Tue Dec 01 12:53:35.883020 2026] [core:warn] [pid 49128:tid 8380936320] AH00045: child process 58066 still did not exit, sending a SIGTERM
+[Tue Dec 01 12:53:37.885788 2026] [core:warn] [pid 49128:tid 8380936320] AH00045: child process 58066 still did not exit, sending a SIGTERM
+[Tue Dec 01 12:53:39.888526 2026] [core:error] [pid 49128:tid 8380936320] AH00046: child process 58066 still did not exit, sending a SIGKILL
+[Tue Dec 01 12:53:40.907877 2026] [mpm_event:notice] [pid 49128:tid 8380936320] AH00489: Apache/2.4.71 (Unix) configured -- resuming normal operations
+[Tue Dec 01 12:53:40.908282 2026] [core:notice] [pid 49128:tid 8380936320] AH00094: Command line: 'httpd -f /Users/kessi.kissa/Desktop/web/Web_lab2/httpd.conf'

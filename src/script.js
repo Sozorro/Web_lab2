@@ -195,7 +195,7 @@ function parseY(text) {
     return num;
 }
 
-function isHit(x, y, r){
+/*function isHit(x, y, r){
     const EPS = 1e-9;
     if (x <= 0 && y >= 0) {
         return x * x + y * y <= (r / 2) * (r / 2) + EPS;
@@ -207,15 +207,46 @@ function isHit(x, y, r){
         return y >= x - r - EPS;
     }
     return false;
+}*/
+
+// AJAX
+function sendToServer(x, y, r) {
+    return new Promise((resolve, reject) => {
+        const xhr = new XMLHttpRequest();
+        xhr.open('GET', `/api/check?x=${x}&y=${y}&r=${r}`, true);
+        
+        xhr.onreadystatechange = function() {
+            if (xhr.readyState === 4) {
+                if (xhr.status === 200) {
+                    try {
+                        const response = JSON.parse(xhr.responseText);
+                        console.log('Ответ сервера:', response);
+                        resolve(response);
+                    } catch (e) {
+                        console.error('Ошибка парсинга ответа:', e);
+                        reject(e);
+                    }
+                } else {
+                    console.error('Ошибка сервера:', xhr.status);
+                    reject(new Error('HTTP ' + xhr.status));
+                }
+            }
+        };
+        
+        xhr.onerror = function() {
+            reject(new Error('Сетевая ошибка'));
+        };
+        
+        xhr.send();
+    });
 }
 
-const STORAGE_KEY = 'lab1-results';
+const STORAGE_KEY = 'lab2-results';
 const tableBody = document.getElementById('result-body');
 
 function loadResults() {
     try {
         const data = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '[]');
-        //throw new Error();
         return Array.isArray(data) ? data : [];
     } catch {
         console.warn("Ошибка при загрузке данных из localStorage");
@@ -259,7 +290,7 @@ renderTable();
 
 
     
-form.addEventListener('submit', function(event) {
+form.addEventListener('submit', async function(event) {
     event.preventDefault();
 
 
@@ -282,8 +313,25 @@ form.addEventListener('submit', function(event) {
     }
     const coordR = Number(selectedR);
 
-    for (const coordX of boxNumX) {
+    /*for (const coordX of boxNumX) {
         results.unshift({ x: coordX, y: coordY, r: coordR, hit: isHit(coordX, coordY, coordR), time: Date.now() });
+    }*/
+
+    for (const coordX of boxNumX) {
+        try {
+            const response = await sendToServer(coordX, coordY, coordR);
+            
+            results.unshift({ 
+                x: response.x, 
+                y: response.y, 
+                r: response.r, 
+                hit: response.hit, 
+                time: Date.now() 
+            });
+        } catch (error) {
+            console.error('Ошибка при отправке точки:', error);
+            console.error('Ошибка связи с сервером: ' + error.message);
+        }
     }
 
     saveResults();
