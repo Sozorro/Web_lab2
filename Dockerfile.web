@@ -1,0 +1,6 @@
+FROM httpd:2.4
+
+COPY docker/httpd.docker.conf /usr/local/apache2/conf/httpd.conf
+COPY src/ /usr/local/apache2/htdocs/
+
+EXPOSE 80

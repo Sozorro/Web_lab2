@@ -1,0 +1,16 @@
+services:
+  java:
+    build:
+      context: .
+      dockerfile: Dockerfile.java
+    restart: unless-stopped
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.web
+    ports:
+      - "8081:80"
+    depends_on:
+      - java
+    restart: unless-stopped

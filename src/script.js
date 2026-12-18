@@ -297,7 +297,6 @@ renderTable();
 form.addEventListener('submit', async function(event) {
     event.preventDefault();
 
-
     const boxStrX = [...form.querySelectorAll('input[name="x"]:checked')].map(box => box.value);
     const boxNumX = boxStrX.map(box => Number(box));
     
@@ -333,7 +332,6 @@ form.addEventListener('submit', async function(event) {
             console.error('Ошибка связи с сервером: ' + error.message);
         }
     }
-
     saveResults();
     renderTable();
 });

@@ -33,3 +33,5 @@ AH00016: Configuration Failed
 [Tue Dec 01 13:40:35.754673 2026] [mpm_event:notice] [pid 49128:tid 8380936320] AH00494: SIGHUP received.  Attempting to restart
 [Tue Dec 01 13:40:35.793223 2026] [mpm_event:notice] [pid 49128:tid 8380936320] AH00489: Apache/2.4.71 (Unix) configured -- resuming normal operations
 [Tue Dec 01 13:40:35.793248 2026] [core:notice] [pid 49128:tid 8380936320] AH00094: Command line: 'httpd -f /Users/kessi.kissa/Desktop/web/Web_lab2/httpd.conf'
+[Tue Dec 01 16:16:14.682124 2026] [proxy:error] [pid 61142:tid 6176305152] (61)Connection refused: AH00957: FCGI: attempt to connect to 127.0.0.1:9000 (127.0.0.1:9000) failed
+[Tue Dec 01 16:16:14.695336 2026] [proxy_fcgi:error] [pid 61142:tid 6176305152] [client ::1:58471] AH01079: failed to make connection to backend: 127.0.0.1, referer: http://localhost:8080/
